@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projects | AkruthiDesigns</title><meta name="description" content="Explore selected interior design and architecture projects by AkruthiDesigns.">
+<meta property="og:title" content="Projects | AkruthiDesigns"><meta property="og:description" content="Explore selected interior design and architecture projects by AkruthiDesigns.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=80">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23171715'/%3E%3Ctext x='50' y='65' text-anchor='middle' font-size='55' fill='%23f5f2ec' font-family='serif'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head><nav class="navbar navbar-expand-lg fixed-top">
+<div class="container"><a class="navbar-brand brand" href="index.html"><span data-company>AkruthiDesigns</span></a>
+<button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+<div id="nav" class="collapse navbar-collapse"><ul class="navbar-nav ms-auto align-items-lg-center">
+<li class="nav-item"><a class="nav-link" data-page="home" href="index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link" data-page="about" href="about.html">About</a></li>
+<li class="nav-item"><a class="nav-link" data-page="services" href="services.html">Services</a></li>
+<li class="nav-item"><a class="nav-link" data-page="projects" href="projects.html">Projects</a></li>
+<li class="nav-item"><a class="nav-link" data-page="gallery" href="gallery.html">Gallery</a></li>
+<li class="nav-item"><a class="nav-link" data-page="contact" href="contact.html">Contact</a></li>
+<li class="nav-item ms-lg-3 cta"><a class="btn-premium btn-dark d-inline-block" href="contact.html">Start a Project</a></li>
+</ul></div></div></nav><main><section class="page-hero"><div class="container reveal"><div class="eyebrow">Portfolio</div><h1 class="display">Selected<br>projects.</h1><p>A collection of residential and commercial spaces shaped by material, proportion, light and purpose.</p></div></section>
+<section class="section"><div class="container"><div class="filter-bar" id="filters"></div><div class="project-grid" id="projectGrid"></div></div></section></main><footer><div class="container"><div class="footer-grid">
+<div><a class="brand" href="index.html"><span data-company>AkruthiDesigns</span></a><p class="mt-4" style="max-width:420px">Thoughtfully designed interiors and architectural spaces that balance functionality, beauty and timeless character.</p></div>
+<div><div class="eyebrow">Explore</div><p><a href="about.html">About</a><br><a href="services.html">Services</a><br><a href="projects.html">Projects</a><br><a href="gallery.html">Gallery</a></p></div>
+<div><div class="eyebrow">Contact</div><p><a data-phone></a><br><a data-email></a><br><span data-address></span></p></div>
+</div><div class="footer-bottom"><span>© <span data-year></span> AkruthiDesigns. All rights reserved.</span><span>Crafting Spaces, Creating Experiences</span></div></div></footer>
+<a class="whatsapp" data-whatsapp target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="Chat on WhatsApp"><span>◔</span></a>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/siteConfig.js"></script><script src="assets/js/projects.js"></script><script src="assets/js/gallery.js"></script><script src="assets/js/main.js"></script>
+<script>
+$(function(){
+ const cats=['All','Interior Design','Architecture','Residential','Commercial']; let active='All';
+ function renderFilters(){ $('#filters').html(cats.map(c=>`<button class="filter-btn ${c===active?'active':''}" data-filter="${c}">${c}</button>`).join('')); }
+ function render(){ const list=active==='All'?AKRUTHI_PROJECTS:AKRUTHI_PROJECTS.filter(p=>p.filter.includes(active)); $('#projectGrid').html(list.map(p=>`<a class="project-card reveal" href="project.html?id=${p.id}"><div class="image-frame"><img src="${p.cover}" alt="${p.title} — ${p.category}" loading="lazy"></div><div class="info"><div><h3>${p.title}</h3><small>${p.category} · ${p.location}</small></div><span class="service-number">View →</span></div></a>`).join('')); document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible')); }
+ $(document).on('click','.filter-btn',function(){active=$(this).data('filter');renderFilters();render();}); renderFilters();render();
+});
+</script></body></html>
