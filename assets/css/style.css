@@ -11,6 +11,10 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);f
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 .container{width:min(1240px,calc(100% - 48px));margin:auto}
+.container-OwnerSection {
+    width: min(1240px,calc(250% - 48px));
+    margin: auto
+}
 .navbar{background:rgba(245,242,236,.92);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.3s}
 .navbar.scrolled{border-color:var(--line);box-shadow:0 8px 30px rgba(0,0,0,.04)}
 .brand{font-family:var(--display);font-size:2rem;letter-spacing:.02em;font-weight:600}
